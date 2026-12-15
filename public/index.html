@@ -50,15 +50,15 @@
         <nav id="main-nav" class="main-nav" aria-label="Primary"></nav>
 
         <div class="header-actions">
-          <button id="btn-currency-toggle" class="currency-pill" type="button" title="Switch India (₹) / International ($)">
+          <button id="btn-currency-toggle" class="currency-pill hidden" type="button" title="Switch India (₹) / International ($)">
             🇮🇳 ₹ INR
           </button>
-          <button id="btn-open-search" class="icon-btn" type="button" title="Search products" aria-label="Search">
+          <button id="btn-open-search" class="icon-btn" type="button" title="Search designs" aria-label="Search">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
           </button>
-          <button id="btn-open-cart" class="cart-btn" type="button" aria-label="Shopping Bag">
+          <button id="btn-open-cart" class="cart-btn" type="button" aria-label="Quote List">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-            <span class="cart-label">Bag</span>
+            <span class="cart-label">Quote List</span>
             <span id="cart-count" class="cart-count">0</span>
           </button>
         </div>
@@ -179,11 +179,11 @@
     </div>
   </div>
 
-  <!-- Shopping Bag Drawer -->
+  <!-- Quote List Drawer -->
   <div id="cart-backdrop" class="drawer-backdrop hidden"></div>
-  <aside id="cart-drawer" class="cart-drawer hidden" aria-label="Shopping Bag">
+  <aside id="cart-drawer" class="cart-drawer hidden" aria-label="Quote List">
     <div class="cart-header">
-      <h3>Your Bag</h3>
+      <h3>Your Quote List</h3>
       <button id="close-cart-btn" class="icon-btn" type="button">✕</button>
     </div>
     <div id="shipping-progress" class="shipping-progress"></div>
@@ -201,13 +201,12 @@
       <form id="inline-login-form" class="stacked-form">
         <label>
           <span>Username</span>
-          <input id="login-username" type="text" value="admin" required />
+          <input id="login-username" type="text" placeholder="Enter username" autocomplete="username" required />
         </label>
         <label>
           <span>Password</span>
-          <input id="login-password" type="password" placeholder="Enter admin password" required />
+          <input id="login-password" type="password" placeholder="Enter admin password" autocomplete="current-password" required />
         </label>
-        <p class="credential-hint">Default credentials: <code>admin</code> / <code>sunrise2026</code></p>
         <div id="login-error" class="form-error hidden"></div>
         <button class="btn-primary full" type="submit">Unlock Edit Panel</button>
       </form>

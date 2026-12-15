@@ -111,7 +111,9 @@
     }
 
     const currencyBtn = document.getElementById('btn-currency-toggle');
-    currencyBtn.textContent = state.currencyMode === 'INTL' ? '🌍 $ USD' : '🇮🇳 ₹ INR';
+    if (currencyBtn) {
+      currencyBtn.classList.add('hidden');
+    }
 
     const navHtml = (site.navigation || [])
       .map((item) => `<a href="${escapeHtml(item.href)}">${escapeHtml(item.label)}</a>`)
@@ -138,8 +140,8 @@
     if (state.selectedCategory !== 'All') {
       list = list.filter((p) => p.category === state.selectedCategory);
     }
-    if (state.sortBy === 'price-asc') list.sort((a, b) => a.price - b.price);
-    else if (state.sortBy === 'price-desc') list.sort((a, b) => b.price - a.price);
+    if (state.sortBy === 'name-asc') list.sort((a, b) => a.name.localeCompare(b.name));
+    else if (state.sortBy === 'name-desc') list.sort((a, b) => b.name.localeCompare(a.name));
     else list.sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)));
     return list;
   }
@@ -226,10 +228,10 @@
                 )
                 .join('')}
             </div>
-            <select id="collection-sort" class="sort-select" aria-label="Sort products">
+            <select id="collection-sort" class="sort-select" aria-label="Sort designs">
               <option value="featured" ${state.sortBy === 'featured' ? 'selected' : ''}>Sort: Featured</option>
-              <option value="price-asc" ${state.sortBy === 'price-asc' ? 'selected' : ''}>Price: Low to High</option>
-              <option value="price-desc" ${state.sortBy === 'price-desc' ? 'selected' : ''}>Price: High to Low</option>
+              <option value="name-asc" ${state.sortBy === 'name-asc' ? 'selected' : ''}>Name: A to Z</option>
+              <option value="name-desc" ${state.sortBy === 'name-desc' ? 'selected' : ''}>Name: Z to A</option>
             </select>
           </div>
           <div class="products-grid">
@@ -246,13 +248,10 @@
                 <div class="product-info">
                   <span class="product-cat">${escapeHtml(p.category)}</span>
                   <h3 class="product-title" data-qv="${escapeHtml(p.id)}">${escapeHtml(p.name)}</h3>
-                  <div class="product-price-row">
-                    <span class="price-now">${formatPrice(p.price)}</span>
-                    ${p.compareAtPrice ? `<span class="price-old">${formatPrice(p.compareAtPrice)}</span>` : ''}
-                  </div>
+                  <p style="font-size:0.82rem;color:var(--muted);margin:0 0 14px;">${escapeHtml(p.materials || 'Custom Stone & CNC Craftsmanship')}</p>
                   <div class="product-actions">
-                    <button class="add-cart-btn" type="button" data-add-cart="${escapeHtml(p.id)}" ${p.stock <= 0 ? 'disabled' : ''}>
-                      ${p.stock > 0 ? 'Add to Bag' : 'Made on Order'}
+                    <button class="add-cart-btn" type="button" data-add-cart="${escapeHtml(p.id)}">
+                      Add to Quote
                     </button>
                     <button class="quick-view-btn" type="button" data-qv="${escapeHtml(p.id)}">Details</button>
                   </div>
@@ -260,7 +259,7 @@
               </article>`
                     )
                     .join('')
-                : `<p>No products in this category yet. Add or edit items in the <a href="/admin" style="text-decoration:underline">Admin Panel</a>.</p>`
+                : `<p>No designs in this category yet. Add or edit items in the <a href="/admin" style="text-decoration:underline">Admin Panel</a>.</p>`
             }
           </div>
         </div>
@@ -412,17 +411,17 @@
               <label>
                 <span>Work Type &amp; Destination</span>
                 <select name="roomType">
-                  <option value="CNC Murti Making (India)">CNC Murti Making (India)</option>
-                  <option value="Jali Work & Partitions">Jali Work &amp; Partitions</option>
-                  <option value="Gate & Main Door Carving">Gate &amp; Main Door Carving</option>
-                  <option value="Designer Flooring & Inlay">Designer Flooring &amp; Inlay</option>
-                  <option value="Custom House Name Plate">Custom House Name Plate</option>
+                  <option value="Designer Stone Flooring & Inlay">Designer Stone Flooring &amp; Inlay</option>
+                  <option value="Stone CNC Murti Making">Stone CNC Murti Making (Marble / Sandstone)</option>
+                  <option value="Stone Jali & Wall Cladding">Stone Jali &amp; Wall Cladding</option>
+                  <option value="Stone & Brass Name Plate">Stone &amp; Brass Name Plate</option>
+                  <option value="Gate & Entrance Doors">Gate &amp; Entrance Doors</option>
                   <option value="International Export Order">International Export Order (Outside India)</option>
                 </select>
               </label>
               <label>
-                <span>Dimensions, Material &amp; Notes</span>
-                <textarea name="message" rows="4" placeholder="Tell us your required dimensions (in inches/feet), preferred material (Teak, WPC, Marble, Brass), and city/country..." required></textarea>
+                <span>Dimensions, Stone Type &amp; Notes</span>
+                <textarea name="message" rows="4" placeholder="Tell us your required floor/wall size (in sq.ft or inches), stone choice (Makrana Marble, Italian Statuario, Granite, Onyx, Sandstone), and city/country..." required></textarea>
               </label>
               <button class="btn-primary" type="submit">Request Custom CNC Quote</button>
             </form>
@@ -533,7 +532,7 @@
     saveCart();
     renderCartDrawer();
     openCartDrawer();
-    showToast(`Added "${prod.name}" to your bag`);
+    showToast(`Added "${prod.name}" to your quote list`);
   }
 
   function openQuickView(productId) {
@@ -546,19 +545,15 @@
           <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" />
         </div>
         <div>
-          <span class="eyebrow">${escapeHtml(p.category)} · SKU: ${escapeHtml(p.sku || '')}</span>
-          <h2 style="font-family:var(--font-display);font-size:2rem;margin:0 0 10px;">${escapeHtml(p.name)}</h2>
-          <div class="product-price-row">
-            <span class="price-now" style="font-size:1.3rem;">${formatPrice(p.price)}</span>
-            ${p.compareAtPrice ? `<span class="price-old">${formatPrice(p.compareAtPrice)}</span>` : ''}
-          </div>
+          <span class="eyebrow">${escapeHtml(p.category)} · Code: ${escapeHtml(p.sku || '')}</span>
+          <h2 style="font-family:var(--font-display);font-size:2rem;margin:0 0 12px;">${escapeHtml(p.name)}</h2>
           <p style="color:var(--muted);">${escapeHtml(p.description)}</p>
-          ${p.materials ? `<p><strong>Materials:</strong> ${escapeHtml(p.materials)}</p>` : ''}
-          ${p.dimensions ? `<p><strong>Dimensions:</strong> ${escapeHtml(p.dimensions)}</p>` : ''}
-          <p><strong>Availability:</strong> ${p.stock > 0 ? `${p.stock} ready / Custom sizes available` : 'Made to order'}</p>
+          ${p.materials ? `<p><strong>Stone &amp; Materials:</strong> ${escapeHtml(p.materials)}</p>` : ''}
+          ${p.dimensions ? `<p><strong>Sizes:</strong> ${escapeHtml(p.dimensions)}</p>` : ''}
+          <p><strong>Availability:</strong> Custom-made to your exact dimensions · India &amp; Global Export</p>
           <div style="display:flex;gap:10px;margin-top:20px;">
-            <button id="qv-add-btn" class="btn-primary" type="button">Add to Bag</button>
-            <a href="#contact" id="qv-custom-btn" class="btn-secondary">Custom Size Inquiry</a>
+            <button id="qv-add-btn" class="btn-primary" type="button">Add to Quote List</button>
+            <a href="#contact" id="qv-custom-btn" class="btn-secondary">Direct Inquiry</a>
           </div>
         </div>
       </div>
@@ -582,30 +577,12 @@
       })
       .filter(Boolean);
 
-    const subtotal = resolved.reduce((s, r) => s + r.prod.price * r.qty, 0);
-    const threshold = Number(site.brand.freeShippingThreshold ?? 12000);
-    const isIntl = state.currencyMode === 'INTL';
-    const shipping =
-      resolved.length === 0
-        ? 0
-        : isIntl
-          ? Number(site.brand.intlShippingFee ?? 4500)
-          : subtotal >= threshold
-            ? 0
-            : Number(site.brand.shippingFee ?? 650);
-
     const progEl = document.getElementById('shipping-progress');
-    if (isIntl) {
-      progEl.textContent = `🌍 International Export Crating (${formatPrice(shipping)} air/sea dispatch)`;
-    } else if (subtotal >= threshold) {
-      progEl.textContent = '✓ You unlocked complimentary Pan-India shipping!';
-    } else {
-      progEl.textContent = `Add ${formatPrice(threshold - subtotal)} more for free Pan-India shipping`;
-    }
+    progEl.textContent = 'India & Worldwide Export · Custom Sizing & CAD Preview Included';
 
     const itemsEl = document.getElementById('cart-items');
     if (!resolved.length) {
-      itemsEl.innerHTML = `<p style="color:var(--muted);text-align:center;margin-top:40px;">Your bag is empty. Explore our CNC murtis, jalis, doors, flooring &amp; name plates.</p>`;
+      itemsEl.innerHTML = `<p style="color:var(--muted);text-align:center;margin-top:40px;">Your quote list is empty. Select any flooring, murti, jali, or nameplate design to request pricing.</p>`;
       document.getElementById('cart-footer').innerHTML = '';
       return;
     }
@@ -617,14 +594,14 @@
         <img src="${escapeHtml(r.prod.image)}" alt="${escapeHtml(r.prod.name)}" />
         <div>
           <strong style="font-size:0.9rem;">${escapeHtml(r.prod.name)}</strong>
-          <div style="font-size:0.82rem;color:var(--muted);">${formatPrice(r.prod.price)}</div>
+          <div style="font-size:0.78rem;color:var(--muted);">${escapeHtml(r.prod.category)}</div>
           <div class="qty-ctrl">
             <button type="button" data-qty-dec="${escapeHtml(r.productId)}">−</button>
             <span>${r.qty}</span>
             <button type="button" data-qty-inc="${escapeHtml(r.productId)}">+</button>
           </div>
         </div>
-        <strong>${formatPrice(r.prod.price * r.qty)}</strong>
+        <span style="font-size:0.78rem;color:var(--muted);font-weight:600;">Custom Quote</span>
       </div>`
       )
       .join('');
@@ -654,44 +631,39 @@
     });
 
     document.getElementById('cart-footer').innerHTML = `
-      <div style="display:flex;justify-content:space-between;margin-bottom:6px;font-size:0.88rem;">
-        <span>Subtotal</span><span>${formatPrice(subtotal)}</span>
-      </div>
-      <div style="display:flex;justify-content:space-between;margin-bottom:10px;font-size:0.88rem;">
-        <span>${isIntl ? 'Export Shipping' : 'India Shipping'}</span><span>${shipping === 0 ? 'Free' : formatPrice(shipping)}</span>
-      </div>
-      <div style="display:flex;justify-content:space-between;margin-bottom:14px;font-weight:700;font-size:1.05rem;">
-        <span>Total</span><span>${formatPrice(subtotal + shipping)}</span>
+      <div style="margin-bottom:12px;font-size:0.85rem;color:var(--muted);">
+        Selected Designs: <strong>${resolved.reduce((s, r) => s + r.qty, 0)}</strong> · Share your contact &amp; sizes for an instant estimate.
       </div>
       <form id="checkout-form" class="stacked-form">
         <input name="customerName" type="text" placeholder="Full Name" required />
         <input name="customerEmail" type="email" placeholder="Email Address" required />
-        <input name="shippingAddress" type="text" placeholder="Full Address (City, State, Country, PIN/ZIP)" required />
-        <input name="notes" type="text" placeholder="Custom engraving / size notes (optional)" />
-        <button class="btn-primary full" type="submit">Place Order</button>
+        <input name="shippingAddress" type="text" placeholder="Phone / WhatsApp & City, Country" required />
+        <input name="notes" type="text" placeholder="Required dimensions (sq.ft / inches) & stone choice" />
+        <button class="btn-primary full" type="submit">Request Custom Quote</button>
       </form>
     `;
 
     document.getElementById('checkout-form').onsubmit = async (e) => {
       e.preventDefault();
       const fd = new FormData(e.target);
+      const summary = resolved.map((r) => `${r.qty}x ${r.prod.name} (${r.prod.sku || ''})`).join('; ');
       const payload = {
-        ...Object.fromEntries(fd.entries()),
-        shippingRegion: state.currencyMode,
-        items: state.cart
+        name: fd.get('customerName'),
+        email: fd.get('customerEmail'),
+        roomType: 'Selected Designs Quote',
+        message: `Items: ${summary} | Location/Phone: ${fd.get('shippingAddress')} | Notes: ${fd.get('notes') || 'None'}`
       };
-      const res = await fetch('/api/orders', {
+      const res = await fetch('/api/inquiries', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
       });
       const data = await res.json();
-      if (!res.ok) return showToast(data.error || 'Order failed');
+      if (!res.ok) return showToast(data.error || 'Could not submit quote request');
       state.cart = [];
       saveCart();
       closeCartDrawer();
-      await loadSiteData();
-      showToast(`Order ${data.order.id} placed! View it inside Admin Panel.`);
+      showToast('Quote request submitted! Our team will contact you shortly.');
     };
   }
 
@@ -752,7 +724,7 @@
             <strong>${escapeHtml(p.name)}</strong>
             <div style="font-size:0.8rem;color:var(--muted);">${escapeHtml(p.category)}</div>
           </div>
-          <strong>${formatPrice(p.price)}</strong>
+          <span style="font-size:0.8rem;color:var(--accent);font-weight:600;">View →</span>
         </div>`
         )
         .join('');

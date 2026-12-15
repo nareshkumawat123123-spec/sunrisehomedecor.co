@@ -2,7 +2,7 @@
   "brand": {
     "name": "Sun Rise Home Decor Co.",
     "domain": "sunrisehomedecor.co",
-    "tagline": "Elevate Your Space — Precision CNC Artifacts, Murti Making, Jali Work, Gates, Flooring & Name Plates.",
+    "tagline": "Elevate Your Space — Luxury Stone CNC Artifacts, Designer Marble & Brass Inlay Flooring, Murti, Jali, Name Plates & Gates.",
     "logoText": "SUN RISE",
     "logoSubtext": "HOME DECOR CO.",
     "logoImage": "/images/brand-logo.jpg",
@@ -16,14 +16,14 @@
     "freeShippingThreshold": 12000,
     "shippingFee": 650,
     "intlShippingFee": 4500,
-    "seoTitle": "Sun Rise Home Decor Co. — CNC Artifacts, Murti, Jali, Doors, Flooring & Name Plates | sunrisehomedecor.co",
-    "seoDescription": "Bespoke CNC artifacts crafted in India and shipped worldwide: 3D Murti making, decorative Jali work, designer main doors & gates, marble/wood inlay flooring, and custom name plates."
+    "seoTitle": "Sun Rise Home Decor Co. — Luxury Stone CNC Craft & Designer Flooring | sunrisehomedecor.co",
+    "seoDescription": "Attractive CNC & waterjet stone flooring designs, marble & brass inlays, 3D stone murtis, carved sandstone jalis, granite name plates, and gates crafted in India for the world."
   },
   "announcement": {
     "enabled": true,
-    "text": "Crafting in India & Shipping Worldwide 🌍 — Custom CNC Murti, Jali, Doors, Flooring & Name Plates",
-    "ctaLabel": "Request Custom Design",
-    "ctaHref": "#contact"
+    "text": "Stone & Designer Flooring Specialists 🌍 — Marble Inlay Floors, Stone Murtis, Jalis, Name Plates & Gates (India & Export)",
+    "ctaLabel": "Explore Flooring & Stone",
+    "ctaHref": "#collection"
   },
   "theme": {
     "accentColor": "#C89B3C",
@@ -59,247 +59,218 @@
     "contact": true
   },
   "navigation": [
-    {
-      "id": "nav-1",
-      "label": "Catalog",
-      "href": "#collection"
-    },
-    {
-      "id": "nav-2",
-      "label": "CNC Services",
-      "href": "#categories"
-    },
-    {
-      "id": "nav-3",
-      "label": "Craft & Export",
-      "href": "#story"
-    },
-    {
-      "id": "nav-4",
-      "label": "Showcase",
-      "href": "#lookbook"
-    },
-    {
-      "id": "nav-5",
-      "label": "Custom Order",
-      "href": "#contact"
-    }
+    { "id": "nav-1", "label": "Flooring & Catalog", "href": "#collection" },
+    { "id": "nav-2", "label": "Stone Services", "href": "#categories" },
+    { "id": "nav-3", "label": "Craft & Export", "href": "#story" },
+    { "id": "nav-4", "label": "Floor Showcase", "href": "#lookbook" },
+    { "id": "nav-5", "label": "Custom Quote", "href": "#contact" }
   ],
   "hero": {
-    "eyebrow": "Precision CNC Craft · India & Worldwide Export",
-    "headline": "Elevate Your Space with Timeless CNC Artistry.",
-    "subheadline": "From sacred 3D Murti carvings and backlit Jali panels to architectural Gate Doors, Inlay Flooring, and bespoke Name Plates — engineered in our studio and delivered across India & globally.",
-    "primaryCtaLabel": "Explore CNC Collection",
+    "eyebrow": "Stone CNC & Waterjet Flooring · India & Export",
+    "headline": "Elevate Your Space with Luxury Stone & Designer Flooring.",
+    "subheadline": "Bespoke marble, granite, onyx & brass inlay flooring designs, 3D carved stone murtis, sandstone jali walls, engraved granite name plates, and architectural gates — crafted in India and exported globally.",
+    "primaryCtaLabel": "Explore Flooring & Stone",
     "primaryCtaHref": "#collection",
-    "secondaryCtaLabel": "Book Custom CNC Quote",
+    "secondaryCtaLabel": "Get Custom Floor Quote",
     "secondaryCtaHref": "#contact",
-    "image": "/images/hero-cnc-workshop.jpg",
-    "highlightTitle": "Made in India · Export Ready",
-    "highlightSubtitle": "Teakwood, WPC, Brass, Acrylic, Stone & Marble Inlay"
+    "image": "/images/hero-stone-flooring.jpg",
+    "highlightTitle": "Attractive Stone & Inlay Floors",
+    "highlightSubtitle": "Italian Statuario, Makrana Marble, Onyx, Granite & Brass"
   },
   "categories": [
     {
+      "id": "cat-flooring",
+      "name": "Designer Flooring & Inlay",
+      "slug": "Designer Flooring & Inlay",
+      "description": "Attractive waterjet marble medallions, 3D geometric tiles, and brass-inlaid foyer & hall floors.",
+      "image": "/images/prod-stone-flooring-2.jpg"
+    },
+    {
       "id": "cat-murti",
-      "name": "CNC Murti Making",
-      "slug": "CNC Murti Making",
-      "description": "2D & 3D CNC carved Ganesha, Buddha, Radha Krishna & temple reliefs.",
-      "image": "/images/prod-cnc-murti.jpg"
+      "name": "Stone CNC Murti Making",
+      "slug": "Stone CNC Murti Making",
+      "description": "3D CNC carved white Makrana marble, sandstone & granite Ganesha, Buddha & temple murtis.",
+      "image": "/images/prod-stone-murti.jpg"
     },
     {
       "id": "cat-jali",
-      "name": "Jali Work & Partitions",
-      "slug": "Jali Work & Partitions",
-      "description": "Backlit mandir backdrops, room dividers, facade & ceiling jalis.",
-      "image": "/images/prod-jali-work.jpg"
-    },
-    {
-      "id": "cat-doors",
-      "name": "Gate & Main Doors",
-      "slug": "Gate & Main Doors",
-      "description": "3D carved solid teakwood entrance doors & CNC laser-cut metal gates.",
-      "image": "/images/prod-main-door.jpg"
-    },
-    {
-      "id": "cat-flooring",
-      "name": "Flooring & Inlay",
-      "slug": "Flooring & Inlay",
-      "description": "Precision marble, granite, wood & brass medallion floor inlays.",
-      "image": "/images/prod-cnc-flooring.jpg"
+      "name": "Stone Jali & Wall Cladding",
+      "slug": "Stone Jali & Wall Cladding",
+      "description": "Backlit carved marble, Dholpur & sandstone jali partitions, mandir backdrops & 3D stone murals.",
+      "image": "/images/prod-stone-jali.jpg"
     },
     {
       "id": "cat-nameplates",
-      "name": "Custom Name Plates",
-      "slug": "Custom Name Plates",
-      "description": "3D engraved wood, brushed brass, acrylic & stone home name plates.",
-      "image": "/images/prod-nameplate.jpg"
+      "name": "Stone & Brass Name Plates",
+      "slug": "Stone & Brass Name Plates",
+      "description": "CNC engraved black granite, Italian marble & onyx home/villa name plates with brass letters.",
+      "image": "/images/prod-stone-nameplate.jpg"
+    },
+    {
+      "id": "cat-doors",
+      "name": "Gate & Entrance Doors",
+      "slug": "Gate & Main Doors",
+      "description": "Architectural CNC laser-cut metal gates, stone door surrounds & carved grand entrances.",
+      "image": "/images/prod-main-door.jpg"
     }
   ],
   "products": [
     {
       "id": "prod-1",
-      "sku": "SR-MRT-01",
-      "name": "Siddhi 3D CNC Carved Ganesha Murti Relief",
-      "category": "CNC Murti Making",
-      "price": 18500,
-      "compareAtPrice": 22000,
-      "stock": 14,
-      "badge": "Signature Piece",
-      "featured": true,
-      "image": "/images/prod-cnc-murti.jpg",
-      "materials": "Seasoned Burma Teakwood with 24K Antique Gold Leaf Finish",
-      "dimensions": "36\" H × 24\" W × 3\" Depth (Custom sizes available)",
-      "description": "Deep-relief 5-axis CNC carved Ganesha murti finished by master artisans with hand-rubbed gold leaf and protective matte sealer. Ready for Indian & international crate shipping."
-    },
-    {
-      "id": "prod-2",
-      "sku": "SR-JAL-02",
-      "name": "Lotus Mandala Backlit CNC Jali Partition",
-      "category": "Jali Work & Partitions",
-      "price": 14200,
-      "compareAtPrice": 16800,
-      "stock": 22,
-      "badge": "Bestseller",
-      "featured": true,
-      "image": "/images/prod-jali-work.jpg",
-      "materials": "HDHMR / WPC / Burma Teak or Brushed Brass-Coated Mild Steel",
-      "dimensions": "96\" H × 48\" W × 18mm Thickness",
-      "description": "Precision CNC-routed architectural jali screen engineered for pooja rooms, living partitions, staircases, and exterior facades. Supports warm LED backlighting."
-    },
-    {
-      "id": "prod-3",
-      "sku": "SR-DOR-03",
-      "name": "Rajwada 3D Carved Teak Main Entrance Door",
-      "category": "Gate & Main Doors",
-      "price": 64000,
-      "compareAtPrice": 74000,
-      "stock": 6,
-      "badge": "Architectural Grade",
-      "featured": true,
-      "image": "/images/prod-main-door.jpg",
-      "materials": "Solid Kiln-Dried Sagwan Teakwood + Cast Brass Hardware",
-      "dimensions": "84\" H × 42\" W × 2\" Thickness (Custom frame sizing)",
-      "description": "Grand CNC-sculpted entrance door with multi-layer lotus mandala relief, weather-resistant PU exterior coating, and solid brass pull accents."
-    },
-    {
-      "id": "prod-4",
-      "sku": "SR-FLR-04",
+      "sku": "SR-FLR-01",
       "name": "Royal Lotus Marble & Brass Inlay Floor Medallion",
-      "category": "Flooring & Inlay",
+      "category": "Designer Flooring & Inlay",
       "price": 42000,
       "compareAtPrice": 49500,
-      "stock": 8,
-      "badge": "Export Favorite",
+      "stock": 12,
+      "badge": "Bestseller",
       "featured": true,
       "image": "/images/prod-cnc-flooring.jpg",
       "materials": "Italian Statuario Marble, Black Nero Marquina & Brushed Brass Strips",
-      "dimensions": "60\" × 60\" Pre-assembled Modular Medallion",
-      "description": "Waterjet & CNC precision-cut stone and brass inlay flooring centerpiece. Delivered pre-numbered on mesh backing for effortless installation anywhere in India or abroad."
+      "dimensions": "60\" × 60\" Pre-assembled Modular Medallion (Custom sizes available)",
+      "description": "Precision waterjet & CNC-cut stone and brass inlay centerpiece floor. Supplied pre-numbered on heavy mesh backing for easy installation anywhere in India or abroad."
+    },
+    {
+      "id": "prod-2",
+      "sku": "SR-FLR-02",
+      "name": "Regency 3D Geometric Statuario & Onyx Floor Pattern",
+      "category": "Designer Flooring & Inlay",
+      "price": 1450,
+      "compareAtPrice": 1750,
+      "stock": 120,
+      "badge": "Per Sq. Ft.",
+      "featured": true,
+      "image": "/images/prod-stone-flooring-2.jpg",
+      "materials": "Italian Statuario White, Honey Onyx, Nero Black & Gold Brass Inlay",
+      "dimensions": "Custom Cut-to-Room Layout (Priced per Sq. Ft.)",
+      "description": "Attractive seamless 3D illusion and geometric luxury marble flooring cut with 0.2mm CNC waterjet precision for living rooms, hotel lobbies, and banquet foyers."
+    },
+    {
+      "id": "prod-3",
+      "sku": "SR-FLR-03",
+      "name": "Imperial Foyer Floral Border & Brass Inlay Floor Set",
+      "category": "Designer Flooring & Inlay",
+      "price": 58000,
+      "compareAtPrice": 66000,
+      "stock": 8,
+      "badge": "Signature Floor",
+      "featured": true,
+      "image": "/images/hero-stone-flooring.jpg",
+      "materials": "Makrana White Marble, Emperador Brown Stone & 3mm Solid Brass",
+      "dimensions": "8 ft × 8 ft Center Carpet + Matching Perimeter Borders",
+      "description": "Complete stone carpet flooring layout transforming grand entrances and living lounges into palace-grade showpieces without needing rugs."
+    },
+    {
+      "id": "prod-4",
+      "sku": "SR-MRT-04",
+      "name": "Siddhi 3D CNC White Makrana Marble Ganesha Murti",
+      "category": "Stone CNC Murti Making",
+      "price": 24500,
+      "compareAtPrice": 29000,
+      "stock": 10,
+      "badge": "Pure Marble",
+      "featured": true,
+      "image": "/images/prod-stone-murti.jpg",
+      "materials": "Pure Makrana White Marble with Hand-Applied Gold Leaf Accents",
+      "dimensions": "36\" H × 24\" W × 3\" Depth (Custom sizes available)",
+      "description": "Deep-relief multi-axis CNC sculpted Ganesha murti carved in solid Makrana marble and hand-polished to a luminous satin finish. Safe export crate shipping."
     },
     {
       "id": "prod-5",
-      "sku": "SR-NMP-05",
-      "name": "Aurelia Walnut & Brushed Brass House Name Plate",
-      "category": "Custom Name Plates",
-      "price": 4800,
-      "compareAtPrice": 5900,
-      "stock": 35,
-      "badge": "Custom Engraved",
+      "sku": "SR-JAL-05",
+      "name": "Aurelia Backlit Sandstone & Marble CNC Jali Wall",
+      "category": "Stone Jali & Wall Cladding",
+      "price": 16800,
+      "compareAtPrice": 19500,
+      "stock": 18,
+      "badge": "Weatherproof Stone",
       "featured": true,
-      "image": "/images/prod-nameplate.jpg",
-      "materials": "Waterproof Walnut Wood, 3mm Brushed Brass Letters & LED Halo Option",
-      "dimensions": "18\" W × 9\" H × 1.2\" Thickness",
-      "description": "Personalized 3D CNC engraved villa/apartment name plate with weatherproof finish and concealed wall studs. Customized with your family name, house number, and motif."
+      "image": "/images/prod-stone-jali.jpg",
+      "materials": "Natural Bansi Paharpur Sandstone / White Marble / 20mm Stone Slab",
+      "dimensions": "72\" H × 36\" W × 20mm Thickness",
+      "description": "Precision CNC stone jali panels engineered for pooja mandirs, courtyard facades, living dividers, and backlit feature walls—100% termite & weatherproof."
     },
     {
       "id": "prod-6",
-      "sku": "SR-MRT-06",
-      "name": "Dhyana Buddha CNC Wooden Wall Panel",
-      "category": "CNC Murti Making",
-      "price": 15900,
-      "compareAtPrice": 18500,
-      "stock": 10,
-      "badge": "New Design",
-      "featured": false,
-      "image": "/images/prod-cnc-murti.jpg",
-      "materials": "Seasoned Beechwood & Bronze Patina Finish",
-      "dimensions": "42\" H × 28\" W × 2.5\" Depth",
-      "description": "Serene high-precision 3D CNC relief sculpture designed for meditation corners, luxury lobbies, and living room focal walls."
+      "sku": "SR-NMP-06",
+      "name": "Sovereign Black Granite & Brass Engraved Name Plate",
+      "category": "Stone & Brass Name Plates",
+      "price": 5400,
+      "compareAtPrice": 6500,
+      "stock": 30,
+      "badge": "Custom Engraved",
+      "featured": true,
+      "image": "/images/prod-stone-nameplate.jpg",
+      "materials": "Jet Black Absolute Granite, CNC Inlaid Brushed Brass & Lotus Border",
+      "dimensions": "20\" W × 10\" H × 20mm Solid Stone",
+      "description": "Zero-maintenance outdoor stone name plate deeply engraved on granite with solid brass inlaid lettering and floral border. Built to last decades in rain or sun."
     },
     {
       "id": "prod-7",
-      "sku": "SR-DOR-07",
-      "name": "Imperial Laser-Cut CNC Courtyard Gate Panel",
-      "category": "Gate & Main Doors",
-      "price": 52000,
-      "compareAtPrice": 58000,
-      "stock": 5,
-      "badge": "Weatherproof",
+      "sku": "SR-FLR-07",
+      "name": "Onyx & Travertine Backlit Temple Flooring & Plinth",
+      "category": "Designer Flooring & Inlay",
+      "price": 32000,
+      "compareAtPrice": 37500,
+      "stock": 9,
+      "badge": "Translucent Onyx",
       "featured": false,
-      "image": "/images/prod-main-door.jpg",
-      "materials": "6mm Corten / Powder-Coated Mild Steel + Teak Inserts",
-      "dimensions": "96\" H × 60\" W (Pair)",
-      "description": "Heavy-duty exterior CNC laser-cut villa gate with geometric jaali perforation, anti-rust epoxy primer, and architectural metallic finish."
+      "image": "/images/prod-stone-flooring-2.jpg",
+      "materials": "Translucent Honey Onyx, Italian Travertine & Brass Trim",
+      "dimensions": "48\" × 48\" Modular Platform & Step Inlay",
+      "description": "CNC-routed glowing onyx floor and mandir step risers designed to diffuse warm LED light upward through natural stone veins."
     },
     {
       "id": "prod-8",
-      "sku": "SR-JAL-08",
-      "name": "Mandir Backlit Om & Floral CNC Wall Panel",
-      "category": "Jali Work & Partitions",
-      "price": 11500,
-      "compareAtPrice": 13500,
-      "stock": 19,
-      "badge": "Popular",
+      "sku": "SR-DOR-08",
+      "name": "Imperial CNC Laser-Cut Gate & Carved Entrance Door",
+      "category": "Gate & Entrance Doors",
+      "price": 56000,
+      "compareAtPrice": 64000,
+      "stock": 6,
+      "badge": "Architectural Grade",
       "featured": false,
-      "image": "/images/prod-jali-work.jpg",
-      "materials": "18mm Waterproof WPC / Teak Veneer + Warm White LED Strip",
-      "dimensions": "72\" H × 36\" W",
-      "description": "Ready-to-mount pooja backdrop featuring delicate CNC jali cutouts and integrated warm 3000K diffuser channel."
+      "image": "/images/prod-main-door.jpg",
+      "materials": "CNC Metal / Stone Cladding Frame & Weatherproof Teak Core",
+      "dimensions": "84\" H × 42\" W (Custom Villa & Gate Sizes)",
+      "description": "Grand architectural entrance door & villa gate crafted with intricate CNC mandala geometry, heavy brass hardware, and exterior weather sealing."
     }
   ],
   "story": {
-    "eyebrow": "Our Craft & Global Vision",
-    "headline": "Designed in our CNC Studio. Crafted for Homes in India & Around the World.",
-    "body": "At Sun Rise Home Decor Co., every murti, jali screen, architectural door, inlay floor, and custom name plate begins as an original digital sculpture crafted in-house. We combine multi-axis CNC precision with traditional Indian hand-finishing—offering custom dimensions, trade pricing for architects, and safe export crating to the USA, UK, UAE, Australia, and beyond.",
-    "image": "/images/hero-cnc-workshop.jpg",
+    "eyebrow": "Stone & Flooring Engineering",
+    "headline": "Precision Stone CNC & Waterjet Flooring — Built in India for the World.",
+    "body": "At Sun Rise Home Decor Co., our core strength is transforming raw Makrana marble, Italian Statuario, granite, onyx, and natural sandstone into breathtaking architectural floors, 3D stone murtis, backlit jali walls, and engraved name plates. Every slab is CAD-designed, cut with sub-millimeter waterjet & CNC accuracy, pre-fitted in our workshop, and safely crated for delivery across India and international destinations.",
+    "image": "/images/hero-stone-flooring.jpg",
     "stats": [
-      {
-        "value": "500+",
-        "label": "Custom CNC Designs"
-      },
-      {
-        "value": "18+",
-        "label": "Export Countries"
-      },
-      {
-        "value": "100%",
-        "label": "Made to Your Size"
-      }
+      { "value": "500+", "label": "Floor & Stone Designs" },
+      { "value": "18+", "label": "Export Countries" },
+      { "value": "0.2mm", "label": "Waterjet Precision" }
     ]
   },
   "lookbook": {
-    "eyebrow": "Signature Installations",
-    "headline": "Where precision machinery meets timeless Indian heritage.",
+    "eyebrow": "Signature Stone & Floor Spaces",
+    "headline": "Attractive flooring designs & carved stone masterpieces.",
     "cards": [
       {
         "id": "look-1",
-        "title": "Sacred Pooja & Mandir Alcoves",
-        "caption": "3D carved murtis paired with backlit CNC jali backdrops and brass bells.",
-        "tag": "Murti & Jali",
-        "image": "/images/prod-cnc-murti.jpg"
+        "title": "Luxury Inlay Foyer & Living Floors",
+        "caption": "Custom waterjet marble, onyx, and brass medallions cut to your exact floor plan.",
+        "tag": "Designer Flooring",
+        "image": "/images/prod-stone-flooring-2.jpg"
       },
       {
         "id": "look-2",
-        "title": "Grand Villa Entrances & Gates",
-        "caption": "Custom solid teakwood doors, laser-cut metal gates, and illuminated name plates.",
-        "tag": "Doors & Name Plates",
-        "image": "/images/prod-main-door.jpg"
+        "title": "Carved Marble Murtis & Pooja Walls",
+        "caption": "White Makrana marble murtis paired with backlit sandstone & marble jali screens.",
+        "tag": "Stone Murti & Jali",
+        "image": "/images/prod-stone-murti.jpg"
       },
       {
         "id": "look-3",
-        "title": "Luxury Foyers & Inlay Flooring",
-        "caption": "Waterjet marble and brass medallions tailored to exact room layouts.",
-        "tag": "Flooring & Partitions",
-        "image": "/images/prod-cnc-flooring.jpg"
+        "title": "Granite Name Plates & Grand Entrances",
+        "caption": "Engraved stone & brass name plates alongside custom villa gates and carved doors.",
+        "tag": "Name Plates & Gates",
+        "image": "/images/prod-stone-nameplate.jpg"
       }
     ]
   },
@@ -307,49 +278,49 @@
     {
       "id": "csec-export",
       "enabled": true,
-      "eyebrow": "India & International Shipping",
-      "title": "Global Export & Custom Architect Partner Program",
-      "body": "Planning a villa, temple, hotel, or custom residential interior outside India? We produce CAD/3D previews before cutting, pack in ISPM-15 export-certified wooden crates, and ship door-to-door worldwide.",
-      "ctaLabel": "Start an Export Inquiry",
+      "eyebrow": "India & International Stone Export",
+      "title": "Pre-Assembled Stone Flooring & Global Crate Delivery",
+      "body": "Send us your room dimensions or architect floor plan. We generate a 3D layout preview, pre-assemble your marble/brass inlay design on numbered mesh sheets for easy tile-mason installation, and ship worldwide in ISPM-15 export crates.",
+      "ctaLabel": "Send Your Floor Plan",
       "ctaHref": "#contact",
       "style": "dark"
     }
   ],
   "testimonials": {
     "eyebrow": "Client Stories",
-    "headline": "Trusted by homeowners, temples & architects worldwide.",
+    "headline": "Trusted by homeowners, architects & temples worldwide.",
     "items": [
       {
         "id": "rev-1",
         "author": "Rajesh & Neha Kulkarni",
         "location": "Pune, India",
-        "quote": "Our teakwood Ganesha murti and backlit mandir jali turned out even richer than the 3D render. The gold-leaf detailing is extraordinary.",
+        "quote": "Our Italian marble and brass inlay foyer floor looks like a luxury hotel lobby. Every stone piece arrived numbered and fit together seamlessly.",
         "rating": 5
       },
       {
         "id": "rev-2",
         "author": "Vikram Patel (Studio V Architecture)",
         "location": "New Jersey, USA",
-        "quote": "We imported two custom CNC main doors and a marble inlay foyer medallion for a client residence in NJ. Export crating arrived spotless.",
+        "quote": "We imported a custom 8ft marble inlay floor medallion, backlit sandstone jali, and black granite name plates for a client villa in NJ. Zero breakage!",
         "rating": 5
       },
       {
         "id": "rev-3",
         "author": "Ananya Deshmukh",
         "location": "Dubai, UAE",
-        "quote": "Ordered bespoke brass-and-walnut name plates and decorative jali partitions. Super responsive team and crisp CNC edge finish.",
+        "quote": "The Makrana marble Ganesha murti and stone jali backdrop gave our pooja room timeless elegance. Crisp CNC stone detailing.",
         "rating": 5
       }
     ]
   },
   "contact": {
-    "eyebrow": "Custom CNC Orders & Export Quotes",
-    "headline": "Have a custom size, design, or upcoming project?",
-    "subheadline": "Share your dimensions, material preference (Wood, MDF, WPC, Brass, Marble, Acrylic), and delivery city/country. Our studio replies with a 3D concept & quote.",
+    "eyebrow": "Custom Floor Layouts & Stone Quotes",
+    "headline": "Planning a luxury stone floor, murti, or jali wall?",
+    "subheadline": "Share your floor/wall dimensions, stone choice (Marble, Granite, Onyx, Sandstone, Brass Inlay), and delivery city/country. We reply with a 3D concept & quote.",
     "hours": "Mon – Sat · 9:30 AM – 7:30 PM IST (India & Global Support)"
   },
   "footer": {
-    "about": "Sun Rise Home Decor Co. — Original CNC artifacts, 3D murtis, architectural jali work, carved doors, inlay flooring, and bespoke name plates crafted in India for the world.",
+    "about": "Sun Rise Home Decor Co. — Luxury stone CNC artifacts, attractive marble & brass inlay flooring, stone murtis, jali work, granite name plates, and architectural doors crafted in India for the world.",
     "copyright": "© 2026 Sun Rise Home Decor Co. (sunrisehomedecor.co). All rights reserved.",
     "instagram": "https://instagram.com",
     "pinterest": "https://pinterest.com"
@@ -361,24 +332,14 @@
       "customerEmail": "aarav.mehta@example.com",
       "shippingAddress": "14 Jubilee Hills, Road No. 45, Hyderabad, Telangana 500033, India",
       "items": [
-        {
-          "productId": "prod-1",
-          "name": "Siddhi 3D CNC Carved Ganesha Murti Relief",
-          "price": 18500,
-          "qty": 1
-        },
-        {
-          "productId": "prod-5",
-          "name": "Aurelia Walnut & Brushed Brass House Name Plate",
-          "price": 4800,
-          "qty": 1
-        }
+        { "productId": "prod-1", "name": "Royal Lotus Marble & Brass Inlay Floor Medallion", "price": 42000, "qty": 1 },
+        { "productId": "prod-6", "name": "Sovereign Black Granite & Brass Engraved Name Plate", "price": 5400, "qty": 1 }
       ],
-      "subtotal": 23300,
+      "subtotal": 47400,
       "shipping": 0,
-      "total": 23300,
+      "total": 47400,
       "status": "Shipped",
-      "notes": "Engrave 'MEHTA NIWAS · 14' on name plate.",
+      "notes": "Engrave 'MEHTA NIWAS · 14' on granite name plate.",
       "createdAt": "2026-12-13T14:20:00.000Z"
     },
     {
@@ -387,18 +348,13 @@
       "customerEmail": "rohan.kapoor@example.com",
       "shippingAddress": "2840 Oakridge Blvd, Fremont, CA 94538, United States",
       "items": [
-        {
-          "productId": "prod-2",
-          "name": "Lotus Mandala Backlit CNC Jali Partition",
-          "price": 14200,
-          "qty": 2
-        }
+        { "productId": "prod-4", "name": "Siddhi 3D CNC White Makrana Marble Ganesha Murti", "price": 24500, "qty": 1 }
       ],
-      "subtotal": 28400,
+      "subtotal": 24500,
       "shipping": 4500,
-      "total": 32900,
+      "total": 29000,
       "status": "Pending",
-      "notes": "International air crate shipping to California.",
+      "notes": "International wooden export crate to California.",
       "createdAt": "2026-12-14T18:05:00.000Z"
     }
   ],
@@ -407,8 +363,8 @@
       "id": "INQ-201",
       "name": "Kavita & Sanjay Joshi",
       "email": "kavita.joshi@example.com",
-      "roomType": "Main Door & Name Plate (Export - UK)",
-      "message": "Need a 3D carved teak main door (84x40 inches) and matching brass name plate shipped to London, UK.",
+      "roomType": "Designer Stone Flooring & Inlay (Export - UK)",
+      "message": "Need a 12x12 ft Statuario marble & brass geometric inlay floor design and matching granite name plate shipped to London, UK.",
       "status": "New",
       "createdAt": "2026-12-14T11:30:00.000Z"
     }

@@ -19,13 +19,12 @@
       <form id="admin-login-form" class="form-stack">
         <label>
           <span>Username</span>
-          <input id="adm-user" type="text" value="admin" required />
+          <input id="adm-user" type="text" placeholder="Enter username" autocomplete="username" required />
         </label>
         <label>
           <span>Password</span>
-          <input id="adm-pass" type="password" placeholder="Enter password" required />
+          <input id="adm-pass" type="password" placeholder="Enter password" autocomplete="current-password" required />
         </label>
-        <p class="hint">Default login: <code>admin</code> / <code>sunrise2026</code></p>
         <div id="adm-login-err" class="err hidden"></div>
         <button type="submit" class="btn gold full">Sign In to Admin Panel</button>
       </form>
