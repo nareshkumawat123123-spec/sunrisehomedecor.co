@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: sunrisehomedecor
+    runtime: node
+    plan: free
+    buildCommand: "echo No build step needed"
+    startCommand: "node server.js"
+    envVars:
+      - key: NODE_ENV
+        value: production
