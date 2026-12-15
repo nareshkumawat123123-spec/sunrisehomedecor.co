@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Administrator Panel — Sun Rise Home Decor Co.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/admin.css" />
+</head>
+<body>
+  <!-- Login View -->
+  <div id="admin-login-view" class="admin-login-wrap hidden">
+    <div class="admin-login-card">
+      <img src="/images/brand-logo.jpg" alt="Sun Rise Home Decor Co." class="admin-login-logo" />
+      <h1>Administrator Panel</h1>
+      <p class="muted">Manage products, custom CNC inquiries, orders, pricing, and website settings for <strong>sunrisehomedecor.co</strong>.</p>
+      <form id="admin-login-form" class="form-stack">
+        <label>
+          <span>Username</span>
+          <input id="adm-user" type="text" value="admin" required />
+        </label>
+        <label>
+          <span>Password</span>
+          <input id="adm-pass" type="password" placeholder="Enter password" required />
+        </label>
+        <p class="hint">Default login: <code>admin</code> / <code>sunrise2026</code></p>
+        <div id="adm-login-err" class="err hidden"></div>
+        <button type="submit" class="btn gold full">Sign In to Admin Panel</button>
+      </form>
+      <a href="/" class="back-link">← Return to Public Website</a>
+    </div>
+  </div>
+
+  <!-- Dashboard Shell -->
+  <div id="admin-app" class="admin-shell hidden">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <img src="/images/brand-logo.jpg" alt="Logo" />
+        <div>
+          <strong>SUN RISE</strong>
+          <span>ADMIN PANEL</span>
+        </div>
+      </div>
+
+      <nav class="side-nav">
+        <button class="nav-item active" data-view="overview" type="button">Overview</button>
+        <button class="nav-item" data-view="products" type="button">Products &amp; CNC Catalog</button>
+        <button class="nav-item" data-view="categories" type="button">Categories</button>
+        <button class="nav-item" data-view="orders" type="button">Orders &amp; Export</button>
+        <button class="nav-item" data-view="inquiries" type="button">Quotes &amp; Subscribers</button>
+        <button class="nav-item" data-view="media" type="button">Media Library</button>
+        <button class="nav-item" data-view="settings" type="button">Site &amp; Security</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="/?edit=1" class="btn outline full">✎ Visual Edit Panel</a>
+        <a href="/" class="btn ghost full">↗ View Live Website</a>
+        <button id="btn-logout" class="btn ghost full" type="button">Sign Out</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div>
+          <h2 id="view-title">Dashboard Overview</h2>
+          <span id="view-sub" class="muted">sunrisehomedecor.co · India &amp; Global Export Studio</span>
+        </div>
+        <div class="topbar-right">
+          <span id="signed-user-badge" class="user-pill">admin</span>
+        </div>
+      </header>
+
+      <div id="admin-content" class="content-pad"></div>
+    </main>
+  </div>
+
+  <!-- Product Modal -->
+  <div id="prod-modal" class="modal-bg hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="prod-modal-title">Add New Product</h3>
+        <button id="close-prod-modal" type="button" class="icon-close">✕</button>
+      </div>
+      <form id="prod-form" class="form-stack">
+        <input type="hidden" id="pf-id" />
+        <div class="grid-2">
+          <label><span>Product Name</span><input id="pf-name" type="text" required /></label>
+          <label><span>SKU Code</span><input id="pf-sku" type="text" placeholder="SR-MRT-09" /></label>
+        </div>
+        <div class="grid-2">
+          <label><span>Category</span><select id="pf-cat"></select></label>
+          <label><span>Badge (Optional)</span><input id="pf-badge" type="text" placeholder="Bestseller / Custom Size" /></label>
+        </div>
+        <div class="grid-3">
+          <label><span>Price (₹ INR)</span><input id="pf-price" type="number" min="0" required /></label>
+          <label><span>Compare Price (₹)</span><input id="pf-compare" type="number" min="0" /></label>
+          <label><span>Stock Qty</span><input id="pf-stock" type="number" min="0" value="10" /></label>
+        </div>
+        <div class="grid-2">
+          <label><span>Materials</span><input id="pf-materials" type="text" placeholder="Burma Teakwood / Brass" /></label>
+          <label><span>Dimensions</span><input id="pf-dimensions" type="text" placeholder='36" H x 24" W' /></label>
+        </div>
+        <label>
+          <span>Image URL (or Upload Below)</span>
+          <input id="pf-image" type="text" value="/images/prod-cnc-murti.jpg" />
+        </label>
+        <label>
+          <span>Upload Product Image</span>
+          <input id="pf-upload" type="file" accept="image/*" />
+        </label>
+        <label><span>Description</span><textarea id="pf-desc" rows="3"></textarea></label>
+        <label class="inline-chk"><input id="pf-featured" type="checkbox" /> <span>Feature on homepage first</span></label>
+        <div class="modal-actions">
+          <button type="button" id="cancel-prod-modal" class="btn ghost">Cancel</button>
+          <button type="submit" class="btn gold">Save Product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Category Modal -->
+  <div id="cat-modal" class="modal-bg hidden">
+    <div class="modal-box" style="max-width:480px;">
+      <div class="modal-head">
+        <h3 id="cat-modal-title">Add Category</h3>
+        <button id="close-cat-modal" type="button" class="icon-close">✕</button>
+      </div>
+      <form id="cat-form" class="form-stack">
+        <input type="hidden" id="cf-id" />
+        <label><span>Category Name</span><input id="cf-name" type="text" required /></label>
+        <label><span>Description</span><textarea id="cf-desc" rows="2"></textarea></label>
+        <label><span>Cover Image URL</span><input id="cf-image" type="text" value="/images/prod-cnc-murti.jpg" /></label>
+        <label><span>Or Upload Cover</span><input id="cf-upload" type="file" accept="image/*" /></label>
+        <div class="modal-actions">
+          <button type="button" id="cancel-cat-modal" class="btn ghost">Cancel</button>
+          <button type="submit" class="btn gold">Save Category</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="adm-toast" class="toast hidden"></div>
+
+  <script src="/admin.js"></script>
+</body>
+</html>

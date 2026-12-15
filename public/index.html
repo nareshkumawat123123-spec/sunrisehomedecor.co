@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sunrise Home Decor — sunrisehomedecor.co</title>
+  <meta name="description" content="Curated artisan ceramics, woven textiles, sculptural lighting, and natural wood accents at Sunrise Home Decor." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Studio Edit Mode Top Bar (shown when Edit Panel is active) -->
+  <div id="studio-topbar" class="studio-topbar hidden">
+    <div class="studio-topbar-left">
+      <span class="studio-dot"></span>
+      <strong>Visual Edit Mode</strong>
+      <span class="studio-hint">Click any highlighted text or image on the site to edit manually</span>
+    </div>
+    <div class="studio-topbar-actions">
+      <span id="unsaved-pill" class="unsaved-pill hidden">Unsaved changes</span>
+      <button id="btn-discard-edits" class="studio-btn ghost" type="button">Discard</button>
+      <button id="btn-publish-edits" class="studio-btn primary" type="button">Save &amp; Publish</button>
+      <a href="/admin" class="studio-btn outline">Admin Panel</a>
+      <button id="btn-close-editor" class="studio-btn icon" type="button" title="Exit Edit Mode">✕</button>
+    </div>
+  </div>
+
+  <!-- Main Website Shell -->
+  <div id="site-shell" class="site-shell">
+    <!-- Announcement Bar -->
+    <div id="announcement-bar" class="announcement-bar">
+      <span id="announcement-text" data-edit-path="announcement.text" data-edit-label="Announcement Text"></span>
+      <a id="announcement-cta" href="#collection" data-edit-path="announcement.ctaLabel" data-edit-label="Announcement Link Text"></a>
+    </div>
+
+    <!-- Header -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <button id="mobile-menu-btn" class="icon-btn mobile-only" type="button" aria-label="Menu">☰</button>
+        <a href="#" class="brand-lockup" data-edit-path="brand.logoText" data-edit-label="Brand Logo & Title">
+          <img id="brand-logo-img" class="brand-logo-img" src="/images/brand-logo.jpg" alt="Sun Rise Home Decor Co." />
+          <span class="brand-words">
+            <span id="brand-logo-text" class="brand-title">SUN RISE</span>
+            <span id="brand-logo-sub" class="brand-sub">HOME DECOR CO.</span>
+          </span>
+        </a>
+
+        <nav id="main-nav" class="main-nav" aria-label="Primary"></nav>
+
+        <div class="header-actions">
+          <button id="btn-currency-toggle" class="currency-pill" type="button" title="Switch India (₹) / International ($)">
+            🇮🇳 ₹ INR
+          </button>
+          <button id="btn-open-search" class="icon-btn" type="button" title="Search products" aria-label="Search">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </button>
+          <button id="btn-open-cart" class="cart-btn" type="button" aria-label="Shopping Bag">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            <span class="cart-label">Bag</span>
+            <span id="cart-count" class="cart-count">0</span>
+          </button>
+        </div>
+      </div>
+      <div id="mobile-nav-drawer" class="mobile-nav hidden"></div>
+    </header>
+
+    <!-- Dynamic Sections Container -->
+    <main id="sections-root"></main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <div class="brand-lockup light">
+            <img id="footer-logo-img" class="brand-logo-img" src="/images/brand-logo.jpg" alt="Sun Rise Home Decor Co." />
+            <span class="brand-words">
+              <span id="footer-logo-text" class="brand-title">SUN RISE</span>
+              <span id="footer-domain" class="brand-sub">sunrisehomedecor.co</span>
+            </span>
+          </div>
+          <p id="footer-about" class="footer-about" data-edit-path="footer.about" data-edit-label="Footer Bio"></p>
+          <div class="footer-contact-mini">
+            <span id="footer-email"></span> · <span id="footer-phone"></span>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul id="footer-nav-links" class="footer-links"></ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Studio &amp; Management</h4>
+          <ul class="footer-links">
+            <li><button id="footer-open-edit" class="link-btn" type="button">Open Visual Edit Panel</button></li>
+            <li><a href="/admin">Administrator Panel</a></li>
+            <li><a id="footer-ig" href="#" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a id="footer-pin" href="#" target="_blank" rel="noopener">Pinterest</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Morning Drops Newsletter</h4>
+          <p class="footer-news-copy">First access to small-batch ceramic kilns &amp; seasonal linen colorways.</p>
+          <form id="newsletter-form" class="newsletter-form">
+            <input id="newsletter-email" type="email" placeholder="you@domain.com" required />
+            <button type="submit">Join</button>
+          </form>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span id="footer-copyright" data-edit-path="footer.copyright" data-edit-label="Footer Copyright"></span>
+        <span id="footer-address"></span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Floating Quick Studio Dock -->
+  <div id="floating-dock" class="floating-dock">
+    <button id="dock-edit-btn" class="dock-btn accent" type="button">
+      <span>✎</span> Edit Panel
+    </button>
+    <a href="/admin" class="dock-btn dark">
+      <span>⚙</span> Admin Panel
+    </a>
+  </div>
+
+  <!-- Live Visual Edit Panel Drawer -->
+  <aside id="editor-drawer" class="editor-drawer hidden" aria-label="Visual Edit Panel">
+    <div class="editor-header">
+      <div>
+        <h3>Visual Edit Panel</h3>
+        <p>Customize sunrisehomedecor.co live</p>
+      </div>
+      <button id="editor-close-btn" class="icon-btn" type="button" aria-label="Close panel">✕</button>
+    </div>
+
+    <div class="editor-tabs" role="tablist">
+      <button class="ed-tab active" data-tab="content" type="button">Content</button>
+      <button class="ed-tab" data-tab="design" type="button">Theme</button>
+      <button class="ed-tab" data-tab="sections" type="button">Sections</button>
+      <button class="ed-tab" data-tab="nav" type="button">Menu</button>
+    </div>
+
+    <div id="editor-body" class="editor-body"></div>
+
+    <div class="editor-footer">
+      <button id="editor-save-btn" class="btn-primary full" type="button">Save &amp; Publish Changes</button>
+    </div>
+  </aside>
+
+  <!-- Inline Quick-Edit Popover (appears on page click during Edit Mode) -->
+  <div id="inline-popover" class="inline-popover hidden">
+    <div class="inline-popover-header">
+      <span id="inline-popover-title">Edit Element</span>
+      <button id="inline-popover-close" type="button">✕</button>
+    </div>
+    <div id="inline-popover-body"></div>
+  </div>
+
+  <!-- Search Modal -->
+  <div id="search-modal" class="modal-backdrop hidden">
+    <div class="modal-card search-card">
+      <div class="search-head">
+        <input id="search-input" type="search" placeholder="Search lamps, ceramics, throws, mirrors..." />
+        <button id="close-search-btn" class="icon-btn" type="button">✕</button>
+      </div>
+      <div id="search-results" class="search-results"></div>
+    </div>
+  </div>
+
+  <!-- Product Quick-View Modal -->
+  <div id="product-modal" class="modal-backdrop hidden">
+    <div class="modal-card product-modal-card">
+      <button id="close-product-modal" class="modal-close" type="button">✕</button>
+      <div id="product-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- Shopping Bag Drawer -->
+  <div id="cart-backdrop" class="drawer-backdrop hidden"></div>
+  <aside id="cart-drawer" class="cart-drawer hidden" aria-label="Shopping Bag">
+    <div class="cart-header">
+      <h3>Your Bag</h3>
+      <button id="close-cart-btn" class="icon-btn" type="button">✕</button>
+    </div>
+    <div id="shipping-progress" class="shipping-progress"></div>
+    <div id="cart-items" class="cart-items"></div>
+    <div id="cart-footer" class="cart-footer"></div>
+  </aside>
+
+  <!-- Admin Login Modal (for opening Edit Panel when not logged in) -->
+  <div id="login-modal" class="modal-backdrop hidden">
+    <div class="modal-card login-modal-card">
+      <button id="close-login-modal" class="modal-close" type="button">✕</button>
+      <div class="login-badge">Studio Access</div>
+      <h3>Sign in to Edit Website</h3>
+      <p class="muted-copy">Unlock the live Visual Edit Panel and Administrator tools for sunrisehomedecor.co.</p>
+      <form id="inline-login-form" class="stacked-form">
+        <label>
+          <span>Username</span>
+          <input id="login-username" type="text" value="admin" required />
+        </label>
+        <label>
+          <span>Password</span>
+          <input id="login-password" type="password" placeholder="Enter admin password" required />
+        </label>
+        <p class="credential-hint">Default credentials: <code>admin</code> / <code>sunrise2026</code></p>
+        <div id="login-error" class="form-error hidden"></div>
+        <button class="btn-primary full" type="submit">Unlock Edit Panel</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/app.js"></script>
+  <script src="/editor.js"></script>
+</body>
+</html>
